@@ -53,7 +53,7 @@ async function startServer() {
       const client = getAIClient();
       if (!apiKey) {
         return res.status(400).json({
-          error: "O seu Applet necessita da chave GEMINI_API_KEY configurada nos Secrets do AI Studio para gerar planos de estudo automáticos."
+          error: "Configuração Pendente: A chave GEMINI_API_KEY não foi encontrada. Adicione-a nas variáveis de ambiente da sua hospedagem (Vercel) para ativar a IA."
         });
       }
 
@@ -116,7 +116,7 @@ Gere apenas um objeto JSON com o seguinte formato exato de resposta:
       const client = getAIClient();
       if (!apiKey) {
         return res.status(400).json({
-          error: "O seu Applet necessita do GEMINI_API_KEY nos Secrets para utilizar o chat do assistente educacional."
+          error: "Tutor Offline: Para ativar o chat com IA, configure a GEMINI_API_KEY nas variáveis de ambiente."
         });
       }
 

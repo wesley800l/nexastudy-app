@@ -146,7 +146,11 @@ Utilize as ações rápidas abaixo para acelerar seus estudos focado em **${subj
     } catch (err: any) {
       console.error(err);
       // Offline robust simulated tutor fallback
-      const fallbackMsgText = `[Simulação Offline - IA indisponível]
+      const fallbackMsgText = `⚠️ **Modo Demonstração (IA Desconectada)**
+      
+      Não consegui conectar com o cérebro do Nexastudy agora. Isso geralmente acontece quando a chave da API (GEMINI_API_KEY) não está configurada na hospedagem.
+      
+      **Dica de Estudo para ${activeSubject}:**
 Entendi sua dúvida sobre **${activeSubject}**!
 Aqui está uma tática especial para o seu nível: **${activeSubjectData?.difficulty || 'Médio'}**:
 • Estude focando no Pomodoro Intermediário (45 minutos) para ter maior tempo de imersão.
