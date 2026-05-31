@@ -1,0 +1,6 @@
+{
+  "name": "Nexastudy",
+  "description": "Nexastudy: Um treinador inteligente de estudos para estudantes EAD com Pomodoro, IA, gamoficação e acompanhamento.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

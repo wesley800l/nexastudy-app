@@ -1,0 +1,143 @@
+{
+  "entities": {
+    "Subject": {
+      "title": "Subject",
+      "description": "Uma matéria estudada pelo usuário",
+      "type": "object",
+      "properties": {
+        "name": { "type": "string" },
+        "difficulty": { "type": "string", "enum": ["Fácil", "Médio", "Difícil"] },
+        "examDate": { "type": "string" },
+        "workDate": { "type": "string" }
+      },
+      "required": ["name", "difficulty"]
+    },
+    "UserProfile": {
+      "title": "UserProfile",
+      "description": "Perfil de curso, horário e objetivos do usuário",
+      "type": "object",
+      "properties": {
+        "name": { "type": "string" },
+        "course": { "type": "string" },
+        "institution": { "type": "string" },
+        "availableHoursPerDay": { "type": "number" },
+        "goal": { "type": "string" },
+        "onboarded": { "type": "boolean" }
+      }
+    },
+    "StudyTask": {
+      "title": "StudyTask",
+      "description": "Uma tarefa específica de estudo em um dia",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string" },
+        "subject": { "type": "string" },
+        "duration": { "type": "number" },
+        "completed": { "type": "boolean" },
+        "recommendedTime": { "type": "string" },
+        "day": { "type": "string" }
+      },
+      "required": ["id", "subject", "duration", "completed", "day"]
+    },
+    "DayPlan": {
+      "title": "DayPlan",
+      "description": "Plano de tarefas para um dia da semana",
+      "type": "object",
+      "properties": {
+        "day": { "type": "string" }
+      },
+      "required": ["day"]
+    },
+    "Badge": {
+      "title": "Badge",
+      "description": "Distintivo ou medalha de gamificação",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string" },
+        "name": { "type": "string" },
+        "description": { "type": "string" },
+        "icon": { "type": "string" },
+        "unlockedAt": { "type": "string" }
+      },
+      "required": ["id", "name", "description", "icon"]
+    },
+    "GamificationState": {
+      "title": "GamificationState",
+      "description": "Nível, XP, streak e conquistas conquistadas",
+      "type": "object",
+      "properties": {
+        "xp": { "type": "integer" },
+        "level": { "type": "integer" },
+        "streak": { "type": "integer" },
+        "lastActiveDate": { "type": "string" },
+        "totalMinutesStudied": { "type": "integer" }
+      }
+    },
+    "StudyLog": {
+      "title": "StudyLog",
+      "description": "Log histórico de sessão de estudo finalizada",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string" },
+        "date": { "type": "string" },
+        "subject": { "type": "string" },
+        "duration": { "type": "number" },
+        "xpEarned": { "type": "number" }
+      },
+      "required": ["id", "date", "subject", "duration", "xpEarned"]
+    },
+    "AppNotification": {
+      "title": "AppNotification",
+      "description": "Uma notificação ou alerta gerada pelo sistema",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string" },
+        "title": { "type": "string" },
+        "text": { "type": "string" },
+        "type": { "type": "string", "enum": ["produtividade", "conquista", "progresso", "alerta", "geral"] },
+        "timestamp": { "type": "string" },
+        "read": { "type": "boolean" }
+      },
+      "required": ["id", "title", "text", "type", "timestamp", "read"]
+    },
+    "User": {
+      "title": "User",
+      "description": "Documento raiz contendo o estado completo do usuário",
+      "type": "object",
+      "properties": {
+        "ownerId": { "type": "string" },
+        "email": { "type": "string" },
+        "profile": { "$ref": "UserProfile" },
+        "gamification": { "$ref": "GamificationState" },
+        "fiscalEnabled": { "type": "boolean" },
+        "procrastinatedMinutesCount": { "type": "number" },
+        "currentTab": { "type": "string" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["ownerId", "email"]
+    },
+    "ChatMessage": {
+      "title": "ChatMessage",
+      "description": "Mensagem individual de chat com a IA Educacional",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string" },
+        "sender": { "type": "string", "enum": ["user", "assistant"] },
+        "text": { "type": "string" },
+        "timestamp": { "type": "string" },
+        "type": { "type": "string", "enum": ["general", "summary", "exercise", "flashcard"] }
+      },
+      "required": ["id", "sender", "text", "timestamp"]
+    }
+  },
+  "firestore": {
+    "/users/{userId}": {
+      "schema": "User",
+      "description": "Configurações, progresso e dados gerais da conta de cada estudante."
+    },
+    "/users/{userId}/messages/{messageId}": {
+      "schema": "ChatMessage",
+      "description": "Histórico persistente de conversas com o Assistente IA de cada estudante."
+    }
+  }
+}
