@@ -1,10 +1,9 @@
 {
-  "projectId": "intelligent-dub-ptpfc",
-  "appId": "1:191745005002:web:22ecdbe071022b458deb33",
-  "apiKey": "AIzaSyB7GAhGoe-CbckhX8hI-11bRjqfe31sepY",
-  "authDomain": "intelligent-dub-ptpfc.firebaseapp.com",
-  "firestoreDatabaseId": "ai-studio-fd96c5c9-7227-4f25-ad03-e2c8fa9dc996",
-  "storageBucket": "intelligent-dub-ptpfc.firebasestorage.app",
-  "messagingSenderId": "191745005002",
-  "measurementId": ""
+  "apiKey": "AIzaSyABNf_Q7HexhzmjiY3Y7-cORt_0Gg3Y7l0",
+  "authDomain": "nexastudy-f60e4.firebaseapp.com",
+  "projectId": "nexastudy-f60e4",
+  "storageBucket": "nexastudy-f60e4.firebasestorage.app",
+  "messagingSenderId": "524186316537",
+  "appId": "1:524186316537:web:31dab2a92c088cdf5f7c28",
+  "measurementId": "G-70262X0N56"
 }
